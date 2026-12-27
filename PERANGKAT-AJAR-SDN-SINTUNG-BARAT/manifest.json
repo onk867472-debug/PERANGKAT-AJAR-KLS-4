@@ -1,0 +1,12 @@
+{
+  "name": "Perangkat Ajar SDN Sintung Barat - Kelas IV",
+  "short_name": "Perangkat Ajar IV",
+  "description": "Aplikasi perangkat pembelajaran Kurikulum Merdeka Kelas IV Fase B TP 2026/2027",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f6ff",
+  "theme_color": "#155eef",
+  "lang": "id-ID",
+  "icons": [{"src":"assets/icons/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
