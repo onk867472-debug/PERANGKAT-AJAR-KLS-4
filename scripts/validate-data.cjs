@@ -1,0 +1,17 @@
+const fs = require('fs');
+const vm = require('vm');
+const path = require('path');
+const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+const start = html.indexOf('const D=') + 'const D='.length;
+const end = html.indexOf('};const $=', start) + 1;
+if (start < 7 || end <= start) throw new Error('Objek database D tidak ditemukan pada index.html');
+const sandbox = {};
+vm.runInNewContext(`const D=${html.slice(start,end)}; globalThis.data=D;`, sandbox);
+const D = sandbox.data;
+const subjects = D.m.length;
+const units = sem => Object.values(D[sem].un).reduce((n, subject) => n + Object.keys(subject).length, 0);
+const meetings = sem => Object.values(D[sem].un).reduce((n, subject) => n + Object.values(subject).reduce((a, unit) => a + (Array.isArray(unit.per) ? unit.per.length : 0), 0), 0);
+const report = {subjects, semester1:{tp:D[1].tp.length,units:units(1),meetings:meetings(1)}, semester2:{tp:D[2].tp.length,units:units(2),meetings:meetings(2)}};
+report.total={tp:report.semester1.tp+report.semester2.tp,units:report.semester1.units+report.semester2.units,meetings:report.semester1.meetings+report.semester2.meetings};
+console.log(JSON.stringify(report,null,2));
+if (subjects!==9 || report.total.tp!==148 || report.total.units!==65 || report.total.meetings!==254) process.exit(1);
